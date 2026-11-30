@@ -126,16 +126,17 @@ public final class QuickStart {
   private QuickStart() {}
 
   public static void main(String[] args) {
-    try (CryptoServiceClient client = CryptoServiceClient.builder()
-        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
-        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
-        .build()) {
+    try (CryptoServiceClient client =
+        CryptoServiceClient.builder()
+            .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+            .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+            .build()) {
       System.out.println(client.hash(new HashRequest(HashAlgorithm.SHA256, "abc")).digest());
 
-      KeyGenerateResult key = client.generateKeyPair();          // Ed25519, held by the server
+      KeyGenerateResult key = client.generateKeyPair(); // Ed25519, held by the server
       SignResult signed = client.sign(new SignRequest(key.keyId(), "hello"));
-      boolean valid = client.verify(
-          new VerifyRequest(key.publicKey(), "hello", signed.signature())).valid();
+      boolean valid =
+          client.verify(new VerifyRequest(key.publicKey(), "hello", signed.signature())).valid();
       System.out.println("signature valid: " + valid);
       client.deleteKey(new KeyIdRequest(key.keyId()));
     }
@@ -243,14 +244,17 @@ carry generated results.
   appear in exception messages or `toString`; the SDK logs nothing.
 
 ```java
-CryptoServiceClient client = CryptoServiceClient.builder()
-    .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
-    .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
-    .build();
+CryptoServiceClient client =
+    CryptoServiceClient.builder()
+        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+        .build();
 
 // Async: start several calls, then combine them.
-CompletableFuture<HashResult> sha = client.hashAsync(new HashRequest(HashAlgorithm.SHA256, "abc"));
-CompletableFuture<HashResult> b3 = client.hashAsync(new HashRequest(HashAlgorithm.BLAKE3, "abc"));
+CompletableFuture<HashResult> sha =
+    client.hashAsync(new HashRequest(HashAlgorithm.SHA256, "abc"));
+CompletableFuture<HashResult> b3 =
+    client.hashAsync(new HashRequest(HashAlgorithm.BLAKE3, "abc"));
 System.out.println(sha.thenCombine(b3, (x, y) -> x.digest() + " " + y.digest()).join());
 
 // Errors: the RFC 9457 problem the server sent.
@@ -282,7 +286,8 @@ The blocking methods work from any thread pool, and from virtual
 threads on Java 21 without extra setup:
 
 ```java
-try (CryptoServiceClient client = CryptoServiceClient.builder()
+try (CryptoServiceClient client =
+    CryptoServiceClient.builder()
         .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
         .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
         .retry(RetryOptions.of(2))
@@ -291,7 +296,8 @@ try (CryptoServiceClient client = CryptoServiceClient.builder()
   ExecutorService pool = Executors.newFixedThreadPool(4); // or a virtual-thread executor on 21+
   List<Future<String>> digests = new ArrayList<>();
   for (String text : List.of("a", "b", "c")) {
-    digests.add(pool.submit(() -> client.hash(new HashRequest(HashAlgorithm.SHA256, text)).digest()));
+    digests.add(
+        pool.submit(() -> client.hash(new HashRequest(HashAlgorithm.SHA256, text)).digest()));
   }
   for (Future<String> digest : digests) {
     System.out.println(digest.get());

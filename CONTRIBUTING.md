@@ -43,10 +43,12 @@ bump, run `make lock` and commit the diff with the change.
 The project follows the
 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html).
 Layout is not a matter of taste here: every Java file (library, tests,
-fuzz targets, benchmarks and examples) must be exactly what
-google-java-format writes, the version bundled with the pinned
-`fmt-maven-plugin` in `pom.xml`. `make format` rewrites the files and
-`make style` checks them; CI's Lint and format job runs `make style`.
+fuzz targets, benchmarks and examples) and every Java code block in
+`README.md` must be what google-java-format writes, the version bundled
+with the pinned `fmt-maven-plugin` in `pom.xml`. `make format` rewrites
+the `.java` files and `make style` checks both them and the README
+snippets (`scripts/readme-snippets.py` checks them in `make check` too);
+CI's Lint and format job runs `make style`.
 
 On top of the guide, the build enforces:
 
