@@ -15,7 +15,7 @@ makes that work, how to do it, and what was verified.
 | :--- | :--- |
 | Source | The signed annotated tag `v0.0.N` (`git verify-tag` with [`KEYS.asc`](../KEYS.asc)) |
 | Timestamps | `project.build.outputTimestamp` in `pom.xml`: every jar entry carries that date |
-| Maven | 3.10.1 through `./mvnw`, which checks the distribution's SHA-256 |
+| Maven | 3.10.2 through `./mvnw`, which checks the distribution's SHA-256 |
 | Plugins and dependencies | Exact versions (the enforcer refuses ranges and unpinned plugins), each artifact checked against `.mvn/checksums/` |
 | JDK | One exact Temurin build: `21.0.13+9` on Linux x64, named in `.github/workflows/release.yml` and `mise.toml` |
 | SBOM | The CycloneDX plugin writes no timestamp and derives its serial number (a name-based UUID) from the project, not at random |
