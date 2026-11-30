@@ -282,6 +282,23 @@ client.close();
 | `responseListener(ResponseListener)` | none | Sees each response's status and headers (never a body) |
 | `httpClient(HttpClient)` | the client's own | Inject a client for tests or a proxy; it must not follow redirects |
 
+Set `deadline(...)` whenever a call cannot wait indefinitely: `timeout`
+covers connecting and the response headers only, so a response body that
+trickles in is bounded only by `deadline` (or by cancelling the returned
+`CompletableFuture`):
+
+```java
+try (CryptoServiceClient client =
+    CryptoServiceClient.builder()
+        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+        .timeout(Duration.ofSeconds(5))
+        .deadline(Duration.ofSeconds(10))
+        .build()) {
+  System.out.println(client.health().status());
+}
+```
+
 The blocking methods work from any thread pool, and from virtual
 threads on Java 21 without extra setup:
 
