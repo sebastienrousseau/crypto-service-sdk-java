@@ -76,9 +76,8 @@ Gradle (Kotlin DSL):
 implementation("co.crypto-service:crypto-service-sdk:0.0.41")
 ```
 
-The snippets name 0.0.41, the version `main` prepares; until it is
-published, use 0.0.40. 0.0.40, the first version, is on
-[Maven Central](https://central.sonatype.com/artifact/co.crypto-service/crypto-service-sdk/0.0.40);
+Published on
+[Maven Central](https://central.sonatype.com/artifact/co.crypto-service/crypto-service-sdk);
 versions move in lockstep with the crypto-service suite. Each release
 is signed with GPG (key `278D6076E275022D05B70A3FDED76FC6E4ADC8B4`),
 ships a CycloneDX SBOM and `SHA256SUMS` on its GitHub release, carries a

@@ -17,8 +17,8 @@ that this client and its sibling SDKs agree with it.
 </dependency>
 ```
 
-The snippet names 0.0.41, the version `main` prepares; until it is
-published, use 0.0.40 from Maven Central.
+Published on [Maven Central](https://central.sonatype.com/artifact/co.crypto-service/crypto-service-sdk),
+in lockstep with the crypto-service suite.
 
 ## Where to go next
 
