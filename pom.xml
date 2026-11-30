@@ -55,7 +55,7 @@
     <jmh.version>1.37</jmh.version>
     <!-- Reproducible jars: the release workflow rebuilds them in the
          publish job and checks the bytes against SHA256SUMS. -->
-    <project.build.outputTimestamp>2026-11-15T00:00:00Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-11-30T00:00:00Z</project.build.outputTimestamp>
     <japicmp.baseline.jar>${project.build.directory}/japicmp-baseline.jar</japicmp.baseline.jar>
   </properties>
 

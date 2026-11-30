@@ -13,7 +13,7 @@
 # as CI's conformance job does. DEVELOPMENT.md maps every CI job to its
 # target.
 #
-# ./mvnw pins Maven 3.10.1 (SHA-256 checked) and .mvn/maven.config makes
+# ./mvnw pins Maven 3.10.2 (SHA-256 checked) and .mvn/maven.config makes
 # Maven refuse any artifact whose SHA-256 is not recorded in
 # .mvn/checksums/. After a dependency or plugin change, `make lock`
 # re-records them from a clean local repository; review the diff.
@@ -97,8 +97,9 @@ format-check: ## No tabs, no trailing spaces, LF endings, final newline; library
 	  if [ -n "$$(tail -c1 "$$f")" ]; then echo "no final newline in $$f"; bad=1; fi; \
 	done; exit $$bad
 
-style: ## Google Java Style: every Java file is as google-java-format writes it
+style: ## Google Java Style: every Java file and README snippet is as google-java-format writes it
 	$(MVN) -B -q com.spotify.fmt:fmt-maven-plugin:check
+	MVN="$(MVN)" python3 -I scripts/readme-snippets.py --style-only
 
 format: ## Rewrite every Java file with google-java-format
 	$(MVN) -B -q com.spotify.fmt:fmt-maven-plugin:format

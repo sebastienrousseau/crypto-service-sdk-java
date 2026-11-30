@@ -76,9 +76,8 @@ Gradle (Kotlin DSL):
 implementation("co.crypto-service:crypto-service-sdk:0.0.41")
 ```
 
-The snippets name 0.0.41, the version `main` prepares; until it is
-published, use 0.0.40. 0.0.40, the first version, is on
-[Maven Central](https://central.sonatype.com/artifact/co.crypto-service/crypto-service-sdk/0.0.40);
+Published on
+[Maven Central](https://central.sonatype.com/artifact/co.crypto-service/crypto-service-sdk);
 versions move in lockstep with the crypto-service suite. Each release
 is signed with GPG (key `278D6076E275022D05B70A3FDED76FC6E4ADC8B4`),
 ships a CycloneDX SBOM and `SHA256SUMS` on its GitHub release, carries a
@@ -102,7 +101,7 @@ The one runtime dependency is Jackson databind
 
 - Java 17 or newer; CI builds and tests on Temurin 17 and 21 on Linux
   ([toolchain policy](docs/POLICIES.md)).
-- Maven 3.9.0 or newer to build from source (`./mvnw` brings 3.10.1).
+- Maven 3.9.0 or newer to build from source (`./mvnw` brings 3.10.2).
 - A running crypto-server (`@sebastienrousseau/crypto-server`) to call.
   This SDK is a client: every cryptographic operation happens in the
   server. CI tests against the crypto-service commit pinned in
@@ -126,16 +125,17 @@ public final class QuickStart {
   private QuickStart() {}
 
   public static void main(String[] args) {
-    try (CryptoServiceClient client = CryptoServiceClient.builder()
-        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
-        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
-        .build()) {
+    try (CryptoServiceClient client =
+        CryptoServiceClient.builder()
+            .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+            .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+            .build()) {
       System.out.println(client.hash(new HashRequest(HashAlgorithm.SHA256, "abc")).digest());
 
-      KeyGenerateResult key = client.generateKeyPair();          // Ed25519, held by the server
+      KeyGenerateResult key = client.generateKeyPair(); // Ed25519, held by the server
       SignResult signed = client.sign(new SignRequest(key.keyId(), "hello"));
-      boolean valid = client.verify(
-          new VerifyRequest(key.publicKey(), "hello", signed.signature())).valid();
+      boolean valid =
+          client.verify(new VerifyRequest(key.publicKey(), "hello", signed.signature())).valid();
       System.out.println("signature valid: " + valid);
       client.deleteKey(new KeyIdRequest(key.keyId()));
     }
@@ -243,14 +243,17 @@ carry generated results.
   appear in exception messages or `toString`; the SDK logs nothing.
 
 ```java
-CryptoServiceClient client = CryptoServiceClient.builder()
-    .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
-    .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
-    .build();
+CryptoServiceClient client =
+    CryptoServiceClient.builder()
+        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+        .build();
 
 // Async: start several calls, then combine them.
-CompletableFuture<HashResult> sha = client.hashAsync(new HashRequest(HashAlgorithm.SHA256, "abc"));
-CompletableFuture<HashResult> b3 = client.hashAsync(new HashRequest(HashAlgorithm.BLAKE3, "abc"));
+CompletableFuture<HashResult> sha =
+    client.hashAsync(new HashRequest(HashAlgorithm.SHA256, "abc"));
+CompletableFuture<HashResult> b3 =
+    client.hashAsync(new HashRequest(HashAlgorithm.BLAKE3, "abc"));
 System.out.println(sha.thenCombine(b3, (x, y) -> x.digest() + " " + y.digest()).join());
 
 // Errors: the RFC 9457 problem the server sent.
@@ -278,11 +281,29 @@ client.close();
 | `responseListener(ResponseListener)` | none | Sees each response's status and headers (never a body) |
 | `httpClient(HttpClient)` | the client's own | Inject a client for tests or a proxy; it must not follow redirects |
 
+Set `deadline(...)` whenever a call cannot wait indefinitely: `timeout`
+covers connecting and the response headers only, so a response body that
+trickles in is bounded only by `deadline` (or by cancelling the returned
+`CompletableFuture`):
+
+```java
+try (CryptoServiceClient client =
+    CryptoServiceClient.builder()
+        .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
+        .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
+        .timeout(Duration.ofSeconds(5))
+        .deadline(Duration.ofSeconds(10))
+        .build()) {
+  System.out.println(client.health().status());
+}
+```
+
 The blocking methods work from any thread pool, and from virtual
 threads on Java 21 without extra setup:
 
 ```java
-try (CryptoServiceClient client = CryptoServiceClient.builder()
+try (CryptoServiceClient client =
+    CryptoServiceClient.builder()
         .baseUrl(System.getenv().getOrDefault("CRYPTO_SERVICE_URL", "http://127.0.0.1:3101"))
         .apiKey(System.getenv("CRYPTO_SERVICE_API_KEY"))
         .retry(RetryOptions.of(2))
@@ -291,7 +312,8 @@ try (CryptoServiceClient client = CryptoServiceClient.builder()
   ExecutorService pool = Executors.newFixedThreadPool(4); // or a virtual-thread executor on 21+
   List<Future<String>> digests = new ArrayList<>();
   for (String text : List.of("a", "b", "c")) {
-    digests.add(pool.submit(() -> client.hash(new HashRequest(HashAlgorithm.SHA256, text)).digest()));
+    digests.add(
+        pool.submit(() -> client.hash(new HashRequest(HashAlgorithm.SHA256, text)).digest()));
   }
   for (Future<String> digest : digests) {
     System.out.println(digest.get());

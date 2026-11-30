@@ -13,7 +13,7 @@ pull-request etiquette.
 | Tool | Version | Why |
 | :--- | :--- | :--- |
 | JDK | 17 or newer; CI and releases: Temurin `17.0.21+9` and `21.0.13+9` exactly (`mise.toml`: `21.0.13+9`) | The build floor is `maven.compiler.release` 17; the exact build makes the jars reproducible ([REPRODUCING](docs/REPRODUCING.md)) |
-| Maven | 3.10.1 via `./mvnw` (SHA-256 checked) | Any 3.9.0+ works |
+| Maven | 3.10.2 via `./mvnw` (SHA-256 checked) | Any 3.9.0+ works |
 | Node.js and pnpm | 24 and 11.9.0 (`mise.toml`) | Building and running the pinned crypto-server |
 | Python | 3.12+ | The README snippet checker, the regression script, MkDocs |
 | GNU Make | any | The task runner |
@@ -29,7 +29,7 @@ pull-request etiquette.
 | CI / Conformance against crypto-server | `make regression` | The full run below |
 | CI / Benchmarks smoke | `make bench-smoke` | Every JMH scenario runs briefly; nothing asserted |
 | CI / API breakage | `make api-check`, `make api-check-selftest` | japicmp against the last release on Maven Central; then proves the check still fails on a copy with a public class made package-private, and when it cannot fetch the baseline |
-| Fuzz | `make fuzz` | Each Jazzer target for 60 s |
+| Fuzz | `make fuzz`, or one target with `make fuzz FUZZ_TARGETS=RetryAfterFuzzTest FUZZ_TIME=60s` | `ProblemFuzzTest`, `ResponseDecodingFuzzTest` and `RetryAfterFuzzTest`, 60 s each; a crashing input lands in that target's seed directory under `src/fuzz/resources/` |
 | Dependency audit | `make audit` | CycloneDX SBOM scanned by OSV-Scanner |
 | Docs / Docs lint | `make manual`, `make docs-lint` | MkDocs strict build and Javadoc (doclint all); markdownlint, codespell, REUSE, lychee |
 | CodeQL, Scorecard, DCO | (GitHub only) | Static analysis, supply-chain posture, `Signed-off-by` on every commit |

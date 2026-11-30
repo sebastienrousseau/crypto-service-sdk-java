@@ -22,8 +22,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 version=${1:?usage: scripts/reproduce-release 0.0.N}
 tag="v$version"
-repo=https://github.com/sebastienrousseau/crypto-service-sdk-java
-central=https://repo1.maven.org/maven2/co/crypto-service/crypto-service-sdk
+repo=${REPRODUCE_REPO:-https://github.com/sebastienrousseau/crypto-service-sdk-java}
+central=${CENTRAL:-https://repo1.maven.org/maven2/co/crypto-service/crypto-service-sdk}
 
 # Releases built before release.yml named an exact JDK build: the build
 # the release run's setup-java step resolved, from its log.
@@ -67,14 +67,14 @@ cp "$work/target/$base.jar" "$work/target/$base-sources.jar" "$work/target/$base
 cp "$work/pom.xml" "$work/dist/$base.pom"
 cp "$work/target/bom.json" "$work/dist/$base.cdx.json"
 
-curl -fsSL -o "$work/SHA256SUMS" "$repo/releases/download/$tag/SHA256SUMS"
+curl -q -fsSL -o "$work/SHA256SUMS" "$repo/releases/download/$tag/SHA256SUMS"
 fail=0
 echo "reproduce-release: against SHA256SUMS of the GitHub release $tag"
 (cd "$work/dist" && sha256sum -c "$work/SHA256SUMS") || fail=1
 
 echo "reproduce-release: against Maven Central"
 for f in "$base.jar" "$base-sources.jar" "$base-javadoc.jar" "$base.pom"; do
-  want=$(curl -fsSL "$central/$version/$f.sha256" | cut -c1-64)
+  want=$(curl -q -fsSL "$central/$version/$f.sha256" | head -n 1 | cut -c1-64)
   got=$(sha256sum "$work/dist/$f" | cut -c1-64)
   if [ "$want" = "$got" ]; then
     echo "$f: OK ($got)"
