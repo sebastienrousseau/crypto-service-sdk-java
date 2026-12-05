@@ -32,7 +32,8 @@ Do not open a public issue. Follow [SECURITY.md](SECURITY.md).
 
 | Version | Supported | Notes |
 | :--- | :--- | :--- |
-| 0.0.41 | Yes | Current; tested against the crypto-service commit in `ci/server.ref` |
+| 0.0.42 | Yes | Current; tested against the crypto-service commit in `ci/server.ref` |
+| 0.0.41 | No | Released 2026-11-30 |
 | 0.0.40 | No | First version, released 2026-11-16 |
 
 Only the latest `0.0.x` gets fixes while the project is pre-1.0. Support

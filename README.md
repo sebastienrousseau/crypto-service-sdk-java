@@ -66,14 +66,14 @@
 <dependency>
   <groupId>co.crypto-service</groupId>
   <artifactId>crypto-service-sdk</artifactId>
-  <version>0.0.41</version>
+  <version>0.0.42</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("co.crypto-service:crypto-service-sdk:0.0.41")
+implementation("co.crypto-service:crypto-service-sdk:0.0.42")
 ```
 
 Published on
