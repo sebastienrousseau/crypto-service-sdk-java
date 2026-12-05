@@ -11,6 +11,15 @@ versioning: each release moves by `0.0.1`, in lockstep with the suite.
 
 ## [0.0.42] - 2026-12-05
 
+### Highlights
+
+- **In lockstep with crypto-service 0.0.42**: conformance runs against
+  crypto-server `v0.0.42` (`f70ed91`); its OpenAPI document and
+  conformance kit are unchanged from 0.0.41, so code written against
+  0.0.41 builds and behaves the same.
+- **Current CodeQL**: the CodeQL and Scorecard workflows use
+  `github/codeql-action` 4.39.5 (#21).
+
 ### Changed
 
 - Pin `ci/server.ref` to `crypto-service`
