@@ -14,7 +14,7 @@ versioning: each release moves by `0.0.1`, in lockstep with the suite.
 ### Changed
 
 - Pin `ci/server.ref` to `crypto-service`
-  `eaa8100f0afc73fb1475401c59dc3b266a540653`, the 0.0.42 server. Its
+  `f70ed91754298cc948183ed51825e0f5de62d404`, the 0.0.42 server. Its
   OpenAPI document and conformance kit are unchanged from 0.0.41, so
   the client API and `conformance/` stay as they are.
 - The CodeQL and Scorecard workflows use `github/codeql-action`
