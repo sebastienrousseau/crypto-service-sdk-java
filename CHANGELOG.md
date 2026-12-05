@@ -9,6 +9,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the crypto-service suite's `0.0.x`
 versioning: each release moves by `0.0.1`, in lockstep with the suite.
 
+## [0.0.42] - 2026-12-05
+
+### Changed
+
+- Pin `ci/server.ref` to `crypto-service`
+  `eaa8100f0afc73fb1475401c59dc3b266a540653`, the 0.0.42 server. Its
+  OpenAPI document and conformance kit are unchanged from 0.0.41, so
+  the client API and `conformance/` stay as they are.
+- The CodeQL and Scorecard workflows use `github/codeql-action`
+  4.39.5 (#21).
+
 ## [0.0.41] - 2026-11-30
 
 ### Highlights

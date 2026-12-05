@@ -13,7 +13,7 @@ that this client and its sibling SDKs agree with it.
 <dependency>
   <groupId>co.crypto-service</groupId>
   <artifactId>crypto-service-sdk</artifactId>
-  <version>0.0.41</version>
+  <version>0.0.42</version>
 </dependency>
 ```
 
